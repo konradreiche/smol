@@ -1,0 +1,33 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.snow span {
+  position: absolute;
+  top: -20px;
+  left: mod(calc(var(--i) * 37%), 100%);
+  color: white;
+  font-family: monospace;
+  font-size: calc(2px + mod(var(--i), 5) * 1px);
+  opacity: calc(0.35 + mod(var(--i), 5) * 0.15);
+  line-height: 1;
+  animation: snow-fall linear infinite;
+  animation-duration: calc(5s + mod(var(--i), 9) * 1s);
+  animation-delay: calc(var(--i) * -1.37s);
+}
+
+@keyframes snow-fall {
+  to { transform: translate(25px, calc(100vh + 30px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+
+@media print {
+  .snow { display: none; }
+}

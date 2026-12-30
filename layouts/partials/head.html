@@ -9,6 +9,11 @@
 {{ with resources.GetMatch "css/base.css" | minify  }}
 <style>{{ .Content | safeCSS }}</style>
 {{ end }}
+{{ if .Site.Params.snow }}
+{{ with resources.GetMatch "css/snow.css" | minify }}
+<style>{{ .Content | safeCSS }}</style>
+{{ end }}
+{{ end }}
 {{ range .Site.Params.css -}}
 <link rel="preload" href="{{ . | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{{ . | relURL }}"></noscript>

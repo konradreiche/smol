@@ -5,6 +5,9 @@
 </head>
 
 <body>
+  {{- if .Site.Params.snow }}
+    {{- partial "snow.html" . -}}
+  {{- end }}
   <header>
     {{- partial "header.html" . -}}
   </header>
